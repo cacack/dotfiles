@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.user.rbw-lock</string>
+
+	<!-- Stop the rbw agent for each profile, which drops the vault keys from
+	     memory. stop-agent never starts an agent, and a profile with no agent
+	     running is not an error. -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>for p in {{RBW_PROFILES}}; do RBW_PROFILE="$p" {{MISE}} exec -- rbw stop-agent 2>/dev/null; done; exit 0</string>
+	</array>
+
+	<!-- Daily at 04:00. launchd runs a missed run at the next wake. -->
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>4</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+
+	<key>StandardOutPath</key>
+	<string>/tmp/rbw-lock-stdout.log</string>
+
+	<key>StandardErrorPath</key>
+	<string>/tmp/rbw-lock-stderr.log</string>
+
+	<key>EnvironmentVariables</key>
+	<dict>
+		<!-- rbw is in the desktop tool set (config.desktop.toml). -->
+		<key>MISE_ENV</key>
+		<string>desktop</string>
+		<key>PATH</key>
+		<string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+</dict>
+</plist>
