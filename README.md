@@ -21,7 +21,7 @@ My various configuration files to make ${HOME} home.
   no language runtimes, nothing compiled). Nothing needs root. Without root or sudo, `install.sh` lists any missing
   prerequisites for an admin to install.
 - **Desktop** runs `make desktop`: the CLI install plus the heavy tool set
-  (Go, Node, Python, Ruby, Rust, cloud CLIs, Bitwarden CLI, …, plus Neovim's
+  (Go, Node, Python, Ruby, Rust, cloud CLIs, Bitwarden CLIs (bw, rbw), …, plus Neovim's
   full language servers), fonts, GUI apps and OS settings.
 
 Supported platforms: macOS (Apple Silicon), Ubuntu/Debian, Fedora/RHEL, Arch, openSUSE (x86_64 and arm64)

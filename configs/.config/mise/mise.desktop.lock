@@ -276,6 +276,29 @@ backend = "pypi:git-filter-repo"
 specifiers = ["2.47.0"]
 uv = { path = "locks/mise.desktop/git-filter-repo/2.47.0", digest = "sha256:a31d860e75e377175bc4b0a6c9c606f9c5ae888ab287e33a9d53a52a303a77fd" }
 
+[[tools."github:cacack/rbw"]]
+version = "1.15.0-cacack.1"
+backend = "github:cacack/rbw"
+specifiers = ["1.15.0-cacack.1"]
+
+[tools."github:cacack/rbw"."platforms.linux-arm64"]
+checksum = "sha256:4de1b1bfc4a6d10c4f24e7fa64a48be9da15927ab06217935a23daa0725858d2"
+url = "https://github.com/cacack/rbw/releases/download/1.15.0-cacack.1/rbw-1.15.0-cacack.1-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/cacack/rbw/releases/assets/809064593"
+provenance = "github-attestations"
+
+[tools."github:cacack/rbw"."platforms.linux-x64"]
+checksum = "sha256:cde7d98b44140cc330051a4f28a08b1f26b2f16a359f83f03194fc7cf60bdb06"
+url = "https://github.com/cacack/rbw/releases/download/1.15.0-cacack.1/rbw-1.15.0-cacack.1-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/cacack/rbw/releases/assets/809064591"
+provenance = "github-attestations"
+
+[tools."github:cacack/rbw"."platforms.macos-arm64"]
+checksum = "sha256:2df84e9e46af150905b32afca081a0afa83f28e1908bb9d9d06b438e96a5fcd5"
+url = "https://github.com/cacack/rbw/releases/download/1.15.0-cacack.1/rbw-1.15.0-cacack.1-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/cacack/rbw/releases/assets/809064592"
+provenance = "github-attestations"
+
 [[tools."github:david-strejc/claude-powerline-rust"]]
 version = "1.2.0"
 backend = "github:david-strejc/claude-powerline-rust"
