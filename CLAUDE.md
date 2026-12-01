@@ -192,17 +192,14 @@ $(call verify_checksum,tool.tar.gz,$(TOOL_CHECKSUM))
 - Mount point: `~/shared` on both platforms (symlink on macOS, direct mount on Linux).
 - Entry points: `make nas-mount` (setup) and friends; see `make help`.
 
-### Bitwarden CLI Authentication
+### Bitwarden CLI (rbw)
 
-**Location:** `.make.d/bitwarden.mk`, `configs/.zshrc.d/30_bitwarden.zsh`
+**Location:** `.make.d/rbw.mk`
 
-- Session-based authentication (like ssh-agent)
-- Prompt once per session, reuse across all terminal windows
-- Session token stored in `~/.ssh/bw.env` with TTL
-- Auto-syncs vault on unlock
-- Works cross-platform (no OS-specific dependencies)
-- Commands: `make bitwarden-status`, `make bitwarden-lock`
-- Self-hosted support: `bw config server https://your-server.com`
+- Terminal secrets go through `rbw get`, not `bw get`: rbw's agent shares the unlocked vault with every shell, tmux pane and script, with no `BW_SESSION` and nothing unlocked at shell start
+- The first command that needs the keys prompts through pinentry (`pinentry-mac` on macOS, set by `make rbw-setup`)
+- The official `bw` CLI stays installed for Send and org admin only
+- Commands: `make rbw-setup`, `make rbw-status`, `make rbw-lock`, `make rbw-daily-lock`
 
 ### GUI Applications & Desktop Settings
 
