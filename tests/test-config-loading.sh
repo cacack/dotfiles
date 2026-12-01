@@ -38,25 +38,6 @@ mkdir -p "\$HOME/.ssh"
 # Mock common commands that might not be available
 command_exists() { command -v "\$1" >/dev/null 2>&1; }
 
-# Mock bitwarden commands
-bw() {
-    case "\$1" in
-        unlock)
-            if [[ "\$2" == "--check" ]]; then
-                return 1  # Not unlocked in test
-            elif [[ "\$2" == "--raw" ]]; then
-                echo "test-session-key"
-            fi
-            ;;
-        sync)
-            return 0
-            ;;
-        *)
-            return 0
-            ;;
-    esac
-}
-
 # Mock kiro command
 kiro() {
     if [[ "\$1" == "--locate-shell-integration-path" ]]; then
@@ -82,9 +63,6 @@ zinit() {
 # Mock the init-script cache helper and plugin pins defined in 00_init.zsh
 _cached_init() { return 0; }
 typeset -A _zinit_pins
-
-# Create mock files that bitwarden script expects
-touch "\$HOME/.ssh/bw.env" 2>/dev/null || true
 
 # Source the configuration file
 source "$file"
@@ -127,25 +105,6 @@ mkdir -p "\$HOME/.ssh"
 # Copy zshrc.d files to test location
 cp -r "$DOTFILES_DIR/configs/.zshrc.d"/* "\$HOME/.zshrc.d/"
 
-# Mock bitwarden commands
-bw() {
-    case "\$1" in
-        unlock)
-            if [[ "\$2" == "--check" ]]; then
-                return 1  # Not unlocked in test
-            elif [[ "\$2" == "--raw" ]]; then
-                echo "test-session-key"
-            fi
-            ;;
-        sync)
-            return 0
-            ;;
-        *)
-            return 0
-            ;;
-    esac
-}
-
 # Mock kiro command
 kiro() {
     if [[ "\$1" == "--locate-shell-integration-path" ]]; then
@@ -177,9 +136,6 @@ source() {
     fi
     builtin source "\$@"
 }
-
-# Create mock files
-touch "\$HOME/.ssh/bw.env" 2>/dev/null || true
 
 # Source individual config files safely
 for config_file in "\$HOME/.zshrc.d"/*.zsh; do

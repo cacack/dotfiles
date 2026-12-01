@@ -12,6 +12,9 @@
 # adopt: take over an identical app already there (e.g. installed by hand).
 cask_args appdir: "~/Applications", adopt: true
 
+# GUI pinentry for rbw's unlock prompt (`make rbw-setup` selects it).
+brew "pinentry-mac"
+
 # Bitwarden is the cask, not the App Store app, which needs a usable Mac App
 # Store. Don't mix the two on one Mac: a root-owned App Store copy in
 # /Applications breaks `brew upgrade` of the cask.
