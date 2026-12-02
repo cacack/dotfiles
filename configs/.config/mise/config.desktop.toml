@@ -14,7 +14,7 @@ bitwarden = "2026.10.1"
 "github:cacack/rbw" = "1.15.0-cacack.1"
 git-filter-repo = "2.47.0"
 # Claude Code updates only through this pin (30_claude.zsh turns its updater off).
-"aqua:anthropics/claude-code" = "2.1.325"
+"aqua:anthropics/claude-code" = "2.1.332"
 # No linux-arm64 build upstream.
 "github:david-strejc/claude-powerline-rust" = { version = "1.2.0", os = ["linux/x64", "macos/arm64"] }
 # go, node, python and rust also serve Neovim's desktop language servers
