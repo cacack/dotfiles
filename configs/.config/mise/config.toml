@@ -23,7 +23,7 @@ locked_verify_provenance = true
 "aqua:mvdan/sh" = "3.14.1"
 "aqua:tamasfe/taplo" = "0.10.0"
 
-"aqua:neovim/neovim" = "0.12.6"
+"aqua:neovim/neovim" = "0.12.7"
 "aqua:tmux/tmux-builds" = "3.8"
 direnv = "2.38.2"
 fd = "10.5.2"
