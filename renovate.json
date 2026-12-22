@@ -55,6 +55,12 @@
   ],
   "packageRules": [
     {
+      "description": "Merge minor and patch bumps of mise tools on green checks: the release age still applies, and the PR scans block any finding the bump adds. Majors wait for review",
+      "matchManagers": ["mise"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
       "description": "mise ships near-daily; take it monthly",
       "matchDepNames": ["jdx/mise"],
       "schedule": ["* 0-5 1 * *"]
