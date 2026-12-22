@@ -100,7 +100,8 @@ reason and an expiry date, so they come back for review. CI is
 On pull requests the scans block only findings the change adds: they scan the base
 branch too and compare (`scripts/new-findings.sh`). Findings already on main are
 the floor. They don't hold up other bumps, but the weekly scans fail on
-them until a bump fixes them or they are accepted.
+them until a bump fixes them or they are accepted. Renovate merges minor and patch
+bumps of mise tools once these checks pass; majors wait for review.
 
 ### Private Terms
 
