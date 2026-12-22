@@ -11,30 +11,97 @@
 
 vulnerabilities:
   # npm bundled with node; fixed by a node release shipping a newer npm.
-  - id: CVE-2026-102276
-    paths: ["node/*/lib/node_modules/npm/**"]
-    statement: brace-expansion 5.0.9 in node 26.13.1's bundled npm.
-    expired_at: 2027-01-16
-  - id: CVE-2026-102278
-    paths: ["node/*/lib/node_modules/npm/**"]
-    statement: brace-expansion 5.0.9 in node 26.13.1's bundled npm.
-    expired_at: 2027-01-16
-  - id: CVE-2026-19534
-    paths: ["node/*/lib/node_modules/npm/**"]
-    statement: undici 6.28.0 in node 26.13.1's bundled npm.
-    expired_at: 2027-01-16
-  - id: CVE-2026-87018
-    paths: ["node/*/lib/node_modules/npm/**"]
-    statement: undici 6.28.0 in node 26.13.1's bundled npm.
-    expired_at: 2027-01-16
-  - id: CVE-2026-109383
-    paths: ["node/*/lib/node_modules/npm/**"]
-    statement: undici 6.28.0 in node 26.13.1's bundled npm.
-    expired_at: 2027-01-16
-  - id: CVE-2026-109869
-    paths: ["node/*/lib/node_modules/npm/**"]
-    statement: undici 6.28.0 in node 26.13.1's bundled npm.
-    expired_at: 2027-01-16
+  # npm 11.21.3 (node 26.15.x) still bundles tar 7.5.22; the fixes are in tar
+  # 8.x (one in 7.5.24). mise installs npm: tools with aube, so this tar only
+  # runs when npm itself is used.
+  - id: CVE-2026-140118
+    paths: &node_npm ["node/*/lib/node_modules/npm/**"]
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140119
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140229
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140230
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140231
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140234
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140235
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140236
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140238
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140239
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140240
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140241
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140242
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140244
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140245
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140246
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140247
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140248
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140249
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140250
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140251
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
+  - id: CVE-2026-140252
+    paths: *node_npm
+    statement: tar 7.5.22 in node 26.15.0's bundled npm (npm 11.21.3).
+    expired_at: 2027-01-22
 
   # Gems bundled with ruby 4.0.9; fixed by a ruby release shipping newer gems.
   - id: CVE-2026-33210
