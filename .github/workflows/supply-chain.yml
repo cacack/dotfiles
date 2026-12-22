@@ -8,6 +8,11 @@
 # main, so the workflow runs on every pull request and the `changes` job skips
 # them (a skip passes) when no supply-chain file changed; a `paths:` filter
 # would leave them pending.
+# On pull requests the two scans gate on new findings only: each scans the base
+# branch and the head with the head's scanner and ignore files, and
+# scripts/new-findings.sh fails on what the head adds. Findings already on main
+# are the floor: they don't block bumps, and the full scans (weekly, from
+# the Actions tab; security-deps also on pushes) fail on them until fixed or accepted.
 name: supply-chain
 
 on:
@@ -44,7 +49,7 @@ jobs:
         run: |
           relevant=true
           if [ -n "$BASE" ] && [ "$BASE" != 0000000000000000000000000000000000000000 ] &&
-            ! git diff --name-only "$BASE" HEAD | grep -qE '^(configs/\.config/mise/|\.make\.d/(mise|security)\.mk$|\.osv-scanner\.toml$|\.trivyignore\.yaml$|\.github/workflows/supply-chain\.yml$)'; then
+            ! git diff --name-only "$BASE" HEAD | grep -qE '^(configs/\.config/mise/|\.make\.d/(mise|security)\.mk$|\.osv-scanner\.toml$|\.trivyignore\.yaml$|\.github/workflows/supply-chain\.yml$|scripts/new-findings\.sh$)'; then
             relevant=false
           fi
           echo "relevant=$relevant" | tee -a "$GITHUB_OUTPUT"
@@ -71,15 +76,27 @@ jobs:
     runs-on: ubuntu-26.04
     container: ubuntu:24.04@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8
     steps:
-      - run: apt-get update -qq && apt-get install -y -qq ca-certificates curl git make >/dev/null
+      - run: apt-get update -qq && apt-get install -y -qq ca-certificates curl git jq make >/dev/null
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - run: make install-mise
       - run: MISE_CONFIG_DIR="$GITHUB_WORKSPACE/configs/.config/mise" "$HOME/.local/bin/mise" install aqua:google/osv-scanner
-      - run: make security-deps
+      - if: github.event_name != 'pull_request'
+        run: make security-deps
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE"
+          make security-deps SCAN_REPORT="$RUNNER_TEMP/base.json" LOCKS_DIR="$RUNNER_TEMP/base/configs/.config/mise/locks"
+          make security-deps SCAN_REPORT="$RUNNER_TEMP/head.json"
+          scripts/new-findings.sh osv "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json"
 
-  # Installs the whole desktop tool set and scans it with Trivy (~90s): on pull
-  # requests that change a supply-chain file, so a vulnerable bump is caught
-  # before merge, plus weekly for new CVEs and from the Actions tab
+  # Installs the whole desktop tool set and scans it with Trivy (~90s; twice on
+  # pull requests, for the base branch): on pull requests that change a
+  # supply-chain file, so a bump that adds a vulnerability is caught before merge, plus weekly for new CVEs and from the Actions tab
   # (workflow_dispatch). Skipped on pushes to main, which merged PRs scanned.
   security-tools:
     needs: changes
@@ -87,8 +104,22 @@ jobs:
     runs-on: ubuntu-26.04
     container: ubuntu:24.04@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8
     steps:
-      - run: apt-get update -qq && apt-get install -y -qq ca-certificates curl git make tar unzip xz-utils libatomic1 >/dev/null
+      - run: apt-get update -qq && apt-get install -y -qq ca-certificates curl git jq make tar unzip xz-utils libatomic1 >/dev/null
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - run: make install-mise
       - run: MISE_CONFIG_DIR="$GITHUB_WORKSPACE/configs/.config/mise" "$HOME/.local/bin/mise" install
-      - run: make security-tools
+      - if: github.event_name != 'pull_request'
+        run: make security-tools
+      # The base branch's tools go to their own data dir, scanned by the head's Trivy.
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE"
+          MISE_DATA_DIR="$RUNNER_TEMP/base-mise" MISE_CONFIG_DIR="$RUNNER_TEMP/base/configs/.config/mise" "$HOME/.local/bin/mise" install
+          make security-tools SCAN_REPORT="$RUNNER_TEMP/base.json" MISE_INSTALLS="$RUNNER_TEMP/base-mise/installs"
+          make security-tools SCAN_REPORT="$RUNNER_TEMP/head.json"
+          scripts/new-findings.sh trivy "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json"
