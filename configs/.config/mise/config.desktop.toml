@@ -19,7 +19,7 @@ git-filter-repo = "2.47.0"
 "github:david-strejc/claude-powerline-rust" = { version = "1.2.0", os = ["linux/x64", "macos/arm64"] }
 # go, node, python and rust also serve Neovim's desktop language servers
 # (lua/configs/tools.lua).
-go = "1.27.4"
+go = "1.27.5"
 node = "26.15.0"
 "pypi:poetry" = "2.5.1"
 # Held at 3.13 until pyyaml ships 3.15 wheels; without them mise cannot lock
