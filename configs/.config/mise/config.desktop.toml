@@ -38,7 +38,7 @@ yamllint = "1.38.0"
 "aqua:psf/black" = "26.10.1"
 "aqua:rust-lang/rust-analyzer" = "2026-11-09"
 "aqua:terraform-linters/tflint" = "0.66.0"
-deno = "2.9.8"
+deno = "2.9.9"
 "github:incu6us/goimports-reviser" = "3.13.2"
 # No prebuilt gopls; the go backend builds it with the pinned Go (checksum
 # database verified), as Mason did.
