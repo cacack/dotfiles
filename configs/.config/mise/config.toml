@@ -24,7 +24,7 @@ minimum_release_age = "7d"
 "aqua:LuaLS/lua-language-server" = "3.19.4"
 "aqua:artempyanykh/marksman" = "2026-02-08"
 "aqua:hadolint/hadolint" = "2.15.1"
-"aqua:mvdan/sh" = "3.14.1"
+"aqua:mvdan/sh" = "3.15.0"
 "aqua:tamasfe/taplo" = "0.10.0"
 
 "aqua:neovim/neovim" = "0.12.6"
