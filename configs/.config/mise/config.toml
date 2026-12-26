@@ -20,7 +20,7 @@ minimum_release_age = "7d"
 [tools]
 # Neovim's light-tier language servers and formatters (lua/configs/tools.lua,
 # conform.lua), plus hadolint for linting Dockerfiles from the shell.
-"aqua:JohnnyMorganz/StyLua" = "2.6.0"
+"aqua:JohnnyMorganz/StyLua" = "2.7.0"
 "aqua:LuaLS/lua-language-server" = "3.19.4"
 "aqua:artempyanykh/marksman" = "2026-02-08"
 "aqua:hadolint/hadolint" = "2.17.0"
