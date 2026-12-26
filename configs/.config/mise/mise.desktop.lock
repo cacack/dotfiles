@@ -135,27 +135,27 @@ url = "https://github.com/mvdan/gofumpt/releases/download/v0.12.0/gofumpt_v0.12.
 url_api = "https://api.github.com/repos/mvdan/gofumpt/releases/assets/549473536"
 
 [[tools."aqua:psf/black"]]
-version = "26.10.1"
+version = "26.12.0"
 backend = "aqua:psf/black"
-specifiers = ["26.10.1"]
+specifiers = ["26.12.0"]
 
 [tools."aqua:psf/black"."platforms.linux-arm64"]
-checksum = "sha256:a470befedf349ea38391b00f0a10b84bdca645cc9df0cd5db70d4cf7a4efa2b5"
+checksum = "sha256:e85862371d45c0db56717932d0e93a1084b6bc156a1c29a28e620a212d71ee75"
 checksum_source = "mise-versions"
-url = "https://github.com/psf/black/releases/download/26.10.1/black_linux-arm"
-url_api = "https://api.github.com/repos/psf/black/releases/assets/626959069"
+url = "https://github.com/psf/black/releases/download/26.12.0/black_linux-arm"
+url_api = "https://api.github.com/repos/psf/black/releases/assets/839333251"
 
 [tools."aqua:psf/black"."platforms.linux-x64"]
-checksum = "sha256:94324773c2d112e7a4d62052ac9d7ed811ff1c826599f6d394e7b65d16ab1278"
+checksum = "sha256:492257bbc11cc1e74fde3ba9c8f4c92334e91de89d314c498d307e1ccb0bbc8f"
 checksum_source = "mise-versions"
-url = "https://github.com/psf/black/releases/download/26.10.1/black_linux"
-url_api = "https://api.github.com/repos/psf/black/releases/assets/626959177"
+url = "https://github.com/psf/black/releases/download/26.12.0/black_linux"
+url_api = "https://api.github.com/repos/psf/black/releases/assets/839332411"
 
 [tools."aqua:psf/black"."platforms.macos-arm64"]
-checksum = "sha256:1336c90c027f854e9806ca8476c4f4ce84d3a3eb4bc5495797f0446ee253d2c2"
+checksum = "sha256:4f7f6ef21fe010aa4077a3a8909c88add22368d22f04fe246828c3f67458bf4d"
 checksum_source = "mise-versions"
-url = "https://github.com/psf/black/releases/download/26.10.1/black_macos"
-url_api = "https://api.github.com/repos/psf/black/releases/assets/626959768"
+url = "https://github.com/psf/black/releases/download/26.12.0/black_macos"
+url_api = "https://api.github.com/repos/psf/black/releases/assets/839333278"
 
 [[tools."aqua:rust-lang/rust-analyzer"]]
 version = "2026-11-09"
