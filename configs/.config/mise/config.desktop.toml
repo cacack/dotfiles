@@ -42,7 +42,7 @@ deno = "2.9.9"
 "github:incu6us/goimports-reviser" = "3.13.2"
 # No prebuilt gopls; the go backend builds it with the pinned Go (checksum
 # database verified), as Mason did.
-"go:golang.org/x/tools/gopls" = "0.24.0"
+"go:golang.org/x/tools/gopls" = "v0.25.0"
 "npm:bash-language-server" = "5.8.1"
 "npm:prettier" = "3.10.3"
 "npm:pyright" = "1.1.414"
