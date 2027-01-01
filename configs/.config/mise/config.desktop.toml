@@ -25,7 +25,7 @@ node = "26.15.1"
 # Held at 3.13 until pyyaml ships 3.15 wheels; without them mise cannot lock
 # the dependencies of the Python tools (azure-cli, yamllint, poetry).
 python = "3.13.18"
-ruby = "4.0.10"
+ruby = "4.1.0"
 rust = { version = "1.101.0", profile = "minimal", components = "rustfmt" }
 uv = "0.14.0"
 yamllint = "1.38.0"
