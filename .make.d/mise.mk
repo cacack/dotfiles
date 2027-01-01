@@ -13,7 +13,7 @@
 UPDATE += tools
 
 # renovate: datasource=github-releases depName=jdx/mise
-MISE_VERSION := 2026.11.9
+MISE_VERSION := 2026.12.18
 
 MISE := $(BIN_DIR)/mise
 MISE_CONFIG_DIR := $(REPO_DIR)/configs/.config/mise
