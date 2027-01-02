@@ -38,19 +38,19 @@ fi
 # it, and `make test` checks every plugin load in 10_plugins.zsh names a pin.
 typeset -A _zinit_pins=(
   # renovate: branch=main
-  zdharma-continuum/zinit d7b10fcab51ea034aa7df5d241604b3e6bf46449
+  zdharma-continuum/zinit 36a5d29d7f95a31dbda7e4774210587ba7541586
   # renovate: branch=master
-  Aloxaf/fzf-tab 24105b15714bfec37989ed5c5b6e60f572253019
+  Aloxaf/fzf-tab 291ed60301aa26b20159aca0c37d2c0df0c56cc7
   # renovate: branch=master
-  jeffreytse/zsh-vi-mode 91cafe4a09b6670cb8e761aa413e5f7b9e00816f
+  jeffreytse/zsh-vi-mode 6c5bb4312ee17a7222a6a9cef1d7c0e5b8ad58ea
   # renovate: branch=master
-  ohmyzsh/ohmyzsh c0140703a53eb0d22be44f7bac318d0baacc927c
+  ohmyzsh/ohmyzsh 632ed7fc4db05c69070e0aae261a16c0401ce89a
   # renovate: branch=master
   zsh-users/zsh-autosuggestions 85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5
   # renovate: branch=master
-  zsh-users/zsh-completions 989b23277ab33e8d5e82df6aed936e846db9d8b8
+  zsh-users/zsh-completions 1279cbab65f8bbd189e0e07d0afe9cbe284a056d
   # renovate: branch=master
-  zsh-users/zsh-syntax-highlighting e6683f20e5c38d3e5447f45845d04ddda75d0f23
+  zsh-users/zsh-syntax-highlighting 85d8df2429db0a1eba933f2d4d1f06ed4782f2ae
 )
 
 # Define zinit home directory
